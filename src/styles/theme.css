@@ -1,0 +1,214 @@
+:root {
+  --bg-deep: #03050a;
+  --cyan: #22d3ee;
+  --electric-blue: #38bdf8;
+  --violet: #a855f7;
+  --sunset-orange: #ff7955;
+  --soft-white: #f8fafc;
+  --text-muted: rgba(248, 250, 252, 0.78);
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-hud: 'Orbitron', sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+  background: var(--bg-deep);
+  color: var(--soft-white);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background: var(--bg-deep);
+  color: var(--soft-white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a,
+input,
+textarea {
+  font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+/* Floating typography directly over bright 3D frames — NO dark boxes */
+.float-type {
+  text-shadow: 0 2px 18px rgba(2, 4, 10, 0.92), 0 1px 4px rgba(2, 4, 10, 0.95);
+}
+
+.text-scrim-left {
+  background: radial-gradient(
+    ellipse at 18% 50%,
+    rgba(3, 5, 10, 0.54) 0%,
+    rgba(3, 5, 10, 0.3) 55%,
+    rgba(3, 5, 10, 0) 85%
+  );
+}
+
+.text-scrim-right {
+  background: radial-gradient(
+    ellipse at 82% 50%,
+    rgba(3, 5, 10, 0.54) 0%,
+    rgba(3, 5, 10, 0.3) 55%,
+    rgba(3, 5, 10, 0) 85%
+  );
+}
+
+.canvas-edge-vignette {
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(3, 5, 10, 0) 48%,
+    rgba(3, 5, 10, 0.28) 100%
+  );
+}
+
+.min-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 211, 238, 0.48);
+  background: transparent;
+  color: var(--soft-white);
+  font-family: var(--font-hud);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  text-shadow: 0 2px 14px rgba(2, 4, 10, 0.95);
+  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.min-pill-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--cyan);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.32);
+}
+
+.min-pill-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.min-pill-secondary {
+  border-color: rgba(248, 250, 252, 0.28);
+}
+
+.min-pill-secondary:hover:not(:disabled) {
+  border-color: var(--violet);
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.3);
+}
+
+/* Transparent building-text hotspot button directly on the frame object */
+.frame-hotspot-btn {
+  position: fixed;
+  background: transparent;
+  border: none;
+  padding: 0.35rem 0.55rem;
+  cursor: pointer;
+  color: var(--soft-white);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.22rem;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.28s ease, transform 0.22s ease;
+  z-index: 15;
+}
+
+.frame-hotspot-ring {
+  border-radius: 8px;
+  border: 1px solid rgba(34, 211, 238, 0.58);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.3), inset 0 0 8px rgba(34, 211, 238, 0.12);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.frame-hotspot-btn:hover .frame-hotspot-ring,
+.frame-hotspot-btn.is-hovered .frame-hotspot-ring {
+  transform: scale(1.12);
+  border-color: #ffffff;
+  box-shadow: 0 0 26px rgba(34, 211, 238, 0.8), inset 0 0 14px rgba(168, 85, 247, 0.35);
+}
+
+.social-holo-hit:hover,
+.social-holo-hit:focus-visible {
+  border-color: #ffffff !important;
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.72), inset 0 0 14px rgba(168, 85, 247, 0.32);
+  transform: translate(-50%, -50%) scale(1.05) !important;
+}
+
+.frame-hotspot-underline {
+  width: 44px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--violet), transparent);
+}
+
+/* Subtle utility glass ONLY for Loading modal, Inputs, and scrolled Navbar */
+.utility-glass-input {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(248, 250, 252, 0.2);
+  background: rgba(3, 5, 10, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--soft-white);
+  font-size: 0.92rem;
+}
+
+.utility-glass-input:focus {
+  border-color: var(--cyan);
+}
+
+@media (max-width: 767px) {
+  .chapter-hud-rail {
+    display: none !important;
+  }
+  .hero-column {
+    max-width: 100% !important;
+    padding-right: 0 !important;
+    margin-top: 0 !important;
+  }
+  .text-scrim-left,
+  .text-scrim-right {
+    background: linear-gradient(
+      180deg,
+      rgba(3, 5, 10, 0.56) 0%,
+      rgba(3, 5, 10, 0.35) 75%,
+      rgba(3, 5, 10, 0) 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

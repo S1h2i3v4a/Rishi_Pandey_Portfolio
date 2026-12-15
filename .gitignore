@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.vite/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+
+# Raw duplicate source frames & root PDF (packed/copied into public/sequence and public/assets/resume)
+Rishi/
+Rishi Resume 11.pdf
+__pycache__/
+*.pyc
