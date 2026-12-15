@@ -40,6 +40,11 @@ export default function LoadingScreen({ progress = 0 }) {
         muted
         playsInline
         preload="auto"
+        onError={(e) => {
+          if (!e.currentTarget.src.endsWith('car-loading.mp4')) {
+            e.currentTarget.src = '/assets/intro/car-loading.mp4';
+          }
+        }}
         style={{
           position: 'absolute',
           inset: 0,

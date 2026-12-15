@@ -11,5 +11,6 @@ Thumbs.db
 # Raw duplicate source frames & root PDF (packed/copied into public/sequence and public/assets/resume)
 Rishi/
 Rishi Resume 11.pdf
+public/assets/portfolio-intro.mp4
 __pycache__/
 *.pyc
